@@ -1,0 +1,1727 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>你的名字｜视觉传达设计</title>
+    <style>
+      :root {
+        --bg: #f5f6f7;
+        --surface: #ffffff;
+        --text: #141414;
+        --muted: #6b6f76;
+        --border: rgba(20, 20, 20, 0.08);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+        --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.06);
+        --accent: #0f3d33;
+        --accent-weak: rgba(15, 61, 51, 0.12);
+        --radius: 18px;
+        --max: 1180px;
+        --nav-h: 72px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 14% 10%, rgba(15, 61, 51, 0.08), transparent 60%),
+          radial-gradient(1000px 600px at 90% 30%, rgba(0, 0, 0, 0.05), transparent 55%), var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: var(--nav-h);
+        z-index: 50;
+        background: rgba(245, 246, 247, 0.75);
+        border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.2px;
+        user-select: none;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(15, 61, 51, 0.9), rgba(15, 61, 51, 0.45));
+        box-shadow: 0 10px 22px rgba(15, 61, 51, 0.25);
+      }
+
+      .brand-name {
+        font-weight: 700;
+      }
+
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+        color: rgba(20, 20, 20, 0.88);
+      }
+
+      .menu a,
+      .menu button {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        padding: 10px 10px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 160ms ease, color 160ms ease;
+        font: inherit;
+        color: inherit;
+      }
+
+      .menu a:hover,
+      .menu button:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .menu a.active {
+        color: var(--accent);
+        background: rgba(15, 61, 51, 0.06);
+      }
+
+      .caret {
+        width: 10px;
+        height: 10px;
+        display: inline-block;
+        border-right: 1.6px solid currentColor;
+        border-bottom: 1.6px solid currentColor;
+        transform: rotate(45deg) translateY(-1px);
+        opacity: 0.75;
+      }
+
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        min-width: 240px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        border-radius: 16px;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(10px);
+        display: none;
+      }
+
+      .dropdown.open .dropdown-panel {
+        display: block;
+      }
+
+      .dropdown-panel a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: rgba(20, 20, 20, 0.9);
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(15, 61, 51, 0.07);
+        color: var(--accent);
+      }
+
+      .dropdown-panel span {
+        font-size: 12px;
+        color: rgba(20, 20, 20, 0.5);
+      }
+
+      .spacer {
+        height: var(--nav-h);
+      }
+
+      .hero {
+        min-height: calc(100svh - var(--nav-h));
+        display: grid;
+        align-items: center;
+        padding: 34px 0 54px;
+      }
+
+      .hero-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.8));
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        border-radius: calc(var(--radius) + 8px);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-media {
+        position: relative;
+        height: min(62vh, 560px);
+        background: var(--surface);
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(0.96) contrast(1.02);
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(245, 246, 247, 0.05), rgba(245, 246, 247, 0.78));
+      }
+
+      .hero-content {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 34px 28px 28px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .hero-title {
+        font-size: clamp(36px, 5vw, 58px);
+        letter-spacing: 0.06em;
+        font-weight: 760;
+      }
+
+      .hero-subtitle {
+        font-size: 14px;
+        color: rgba(20, 20, 20, 0.74);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .hero-slogan {
+        font-size: 14px;
+        color: rgba(20, 20, 20, 0.72);
+        max-width: 64ch;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+        font-size: 14px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-soft);
+        border-color: rgba(20, 20, 20, 0.16);
+      }
+
+      .btn.primary {
+        border-color: rgba(15, 61, 51, 0.25);
+        background: linear-gradient(180deg, rgba(15, 61, 51, 0.92), rgba(15, 61, 51, 0.82));
+        color: #fff;
+        box-shadow: 0 14px 30px rgba(15, 61, 51, 0.25);
+      }
+
+      .btn.primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 44px rgba(15, 61, 51, 0.28);
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .h2 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 750;
+      }
+
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .about-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.4fr 1fr;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+      }
+
+      .panel h3 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .panel p {
+        margin: 0;
+        color: rgba(20, 20, 20, 0.72);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .tags {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        overflow: auto hidden;
+        padding: 2px 0 10px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .tags::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .tags::-webkit-scrollbar-thumb {
+        background: rgba(20, 20, 20, 0.12);
+        border-radius: 999px;
+      }
+
+      .tag {
+        scroll-snap-align: start;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: rgba(20, 20, 20, 0.82);
+        user-select: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+      }
+
+      .tag:hover {
+        transform: translateY(-1px);
+      }
+
+      .tag.active {
+        background: rgba(15, 61, 51, 0.12);
+        border-color: rgba(15, 61, 51, 0.28);
+        color: var(--accent);
+      }
+
+      .work-group {
+        margin-top: 22px;
+      }
+
+      .work-group:first-of-type {
+        margin-top: 18px;
+      }
+
+      .group-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 12px 0;
+        padding: 10px 6px;
+      }
+
+      .group-title h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+      }
+
+      .group-title p {
+        margin: 0;
+        font-size: 12px;
+        color: rgba(20, 20, 20, 0.54);
+        letter-spacing: 0.08em;
+      }
+
+      .masonry {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        display: block;
+        margin: 0;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+        transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+        border-color: rgba(15, 61, 51, 0.18);
+      }
+
+      .card-media {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-body {
+        padding: 14px 14px 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .badge {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--accent);
+        background: rgba(15, 61, 51, 0.1);
+        border: 1px solid rgba(15, 61, 51, 0.2);
+        white-space: nowrap;
+      }
+
+      .card-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        color: rgba(20, 20, 20, 0.72);
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .footer {
+        padding: 40px 0 54px;
+        border-top: 1px solid rgba(20, 20, 20, 0.08);
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(10px);
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+      }
+
+      .footer h3 {
+        margin: 0 0 6px 0;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .footer p,
+      .footer a {
+        margin: 0;
+        color: rgba(20, 20, 20, 0.68);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .contact-item:hover {
+        border-color: rgba(15, 61, 51, 0.2);
+      }
+
+      .copyright {
+        margin-top: 14px;
+        font-size: 12px;
+        color: rgba(20, 20, 20, 0.52);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 980px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .menu {
+          gap: 6px;
+        }
+        .menu a,
+        .menu button {
+          padding: 10px 8px;
+        }
+        .hero-content {
+          padding: 26px 18px 18px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .modal[hidden] {
+        display: none;
+      }
+
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 12, 14, 0.48);
+        backdrop-filter: blur(10px);
+      }
+
+      .modal-dialog {
+        position: relative;
+        width: min(1080px, calc(100% - 24px));
+        max-height: calc(100svh - 48px);
+        overflow: auto;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        border-radius: calc(var(--radius) + 10px);
+        box-shadow: var(--shadow);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        background: rgba(255, 255, 255, 0.78);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .modal-close:hover {
+        border-color: rgba(15, 61, 51, 0.2);
+      }
+
+      .modal-body {
+        display: grid;
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .modal-side {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+        padding: 6px 2px 2px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 760;
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+      }
+
+      .modal-desc {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(20, 20, 20, 0.72);
+        line-height: 1.75;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+
+      .carousel {
+        position: relative;
+        border-radius: calc(var(--radius) + 8px);
+        overflow: hidden;
+        border: 1px solid rgba(20, 20, 20, 0.08);
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .carousel-viewport {
+        overflow: hidden;
+      }
+
+      .carousel-track {
+        display: flex;
+        width: 100%;
+        transform: translateX(0);
+        transition: transform 220ms ease;
+      }
+
+      .carousel-slide {
+        min-width: 100%;
+        aspect-ratio: 16 / 10;
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .carousel-dots {
+        position: absolute;
+        inset: auto 0 12px 0;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        background: rgba(20, 20, 20, 0.25);
+        cursor: pointer;
+      }
+
+      .dot.active {
+        background: rgba(15, 61, 51, 0.9);
+        border-color: rgba(255, 255, 255, 0.7);
+      }
+
+      .viewer {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+
+      .viewer[hidden] {
+        display: none;
+      }
+
+      .viewer-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 12, 14, 0.62);
+        backdrop-filter: blur(12px);
+      }
+
+      .viewer-inner {
+        position: relative;
+        width: min(1200px, calc(100% - 24px));
+        max-height: calc(100svh - 36px);
+        display: grid;
+        place-items: center;
+      }
+
+      .viewer-img {
+        max-width: 100%;
+        max-height: calc(100svh - 64px);
+        border-radius: calc(var(--radius) + 8px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        background: rgba(255, 255, 255, 0.06);
+        cursor: zoom-out;
+        user-select: none;
+        -webkit-user-drag: none;
+        touch-action: none;
+      }
+
+      .viewer-close {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(20, 20, 20, 0.35);
+        color: rgba(255, 255, 255, 0.92);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .viewer-close:hover {
+        border-color: rgba(255, 255, 255, 0.36);
+      }
+
+      @media (max-width: 980px) {
+        .modal-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#home" aria-label="回到首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name" id="brandName">你的名字</span>
+        </a>
+
+        <nav class="menu" aria-label="顶部导航">
+          <a href="#home" data-nav="home">首页</a>
+          <a href="#about" data-nav="about">关于我</a>
+          <div class="dropdown" id="catDropdown">
+            <button type="button" id="catToggle" aria-haspopup="true" aria-expanded="false">
+              作品分类 <span class="caret" aria-hidden="true"></span>
+            </button>
+            <div class="dropdown-panel" role="menu" aria-label="作品分类">
+              <a href="#works" data-cat="包装设计" role="menuitem">包装设计 <span>Packaging</span></a>
+              <a href="#works" data-cat="插画书法" role="menuitem">插画书法 <span>Illustration</span></a>
+              <a href="#works" data-cat="海报" role="menuitem">海报 <span>Poster</span></a>
+              <a href="#works" data-cat="建模" role="menuitem">建模 <span>3D</span></a>
+              <a href="#works" data-cat="图形装饰" role="menuitem">图形装饰 <span>Graphic</span></a>
+              <a href="#works" data-cat="字体logo设计" role="menuitem">字体logo设计 <span>Type & Logo</span></a>
+              <a href="#works" data-cat="民间手工艺" role="menuitem">民间手工艺 <span>Craft</span></a>
+            </div>
+          </div>
+          <a href="#contact" data-nav="contact">联系方式</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="spacer" aria-hidden="true"></div>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-card">
+            <div class="hero-media">
+              <img id="heroImage" alt="代表作大图" />
+              <div class="hero-overlay" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div class="hero-title" id="heroTitle">你的名字</div>
+                <div class="hero-subtitle" id="heroSubtitle">VISUAL COMMUNICATION DESIGN</div>
+                <div class="hero-slogan" id="heroSlogan">用克制的排版与干净的叙事，把信息变成有温度的视觉。</div>
+                <div class="hero-actions">
+                  <a class="btn primary" href="#works">查看作品</a>
+                  <a class="btn" href="#about">了解更多</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">ABOUT</h2>
+          </div>
+          <div class="about-grid">
+            <div class="panel">
+              <h3>自我介绍</h3>
+              <p id="aboutText">
+                我专注于视觉传达与品牌系统的设计表达，擅长用结构化的版式、克制的色彩与材料质感，让作品更清晰、更有辨识度。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>信息卡</h3>
+              <p><span id="aboutMajor">视觉传达设计</span>｜<span id="aboutSchool">你的学校/工作室</span></p>
+              <p style="margin-top: 10px">关键词：包装｜插画｜海报｜3D｜图形装饰｜字体logo｜手工艺</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">WORKS</h2>
+          </div>
+          <div class="tags" id="tagBar" aria-label="作品筛选标签"></div>
+          <div id="workGroups"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section" style="padding-top: 20px">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">CONTACT</h2>
+          </div>
+          <div class="panel">
+            <div class="contact-list" id="contactList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3 id="footerName">你的名字</h3>
+            <p id="footerMajor">视觉传达设计</p>
+            <p class="copyright" id="copyrightText">© <span id="copyrightYear"></span></p>
+          </div>
+          <div>
+            <h3>Links</h3>
+            <p>首页｜关于我｜作品｜联系方式</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <section class="modal" id="workModal" hidden aria-hidden="true">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="作品详情弹窗">
+        <button class="modal-close" type="button" id="modalClose" aria-label="关闭">
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="modal-body">
+          <div class="carousel" id="modalCarousel">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="modalTrack"></div>
+            </div>
+            <div class="carousel-dots" id="modalDots" aria-label="轮播指示点"></div>
+          </div>
+          <aside class="modal-side">
+            <p class="kicker" id="modalKicker">WORK</p>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <div class="meta" id="modalMeta"></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-actions">
+              <a class="btn primary" id="modalOpenPage" href="#">打开详情页</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="viewer" id="imageViewer" hidden aria-hidden="true">
+      <div class="viewer-backdrop" id="viewerBackdrop"></div>
+      <div class="viewer-inner" role="dialog" aria-modal="true" aria-label="图片预览">
+        <button class="viewer-close" type="button" id="viewerClose" aria-label="关闭">
+          <span aria-hidden="true">×</span>
+        </button>
+        <img class="viewer-img" id="viewerImg" alt="图片预览" />
+      </div>
+    </section>
+
+    <script>
+      const config = {
+        name: "郑夏雨",
+        title: "视觉传达设计",
+        slogan: "用克制的排版与干净的叙事，把信息变成有温度的视觉。",
+        schoolOrStudio: "台州学院",
+        contacts: [
+          { label: "邮箱", value: "2491294022@qq.com", href: "mailto:2491294022@qq.com" },
+          { label: "微信", value: "z2491294022", href: "#" },
+          { label: "站酷", value: "Z444458396", href: "https://www.zcool.com.cn/u/Z444458396" },
+          { label: "小红书", value: "4999923720", href: "https://www.xiaohongshu.com/user/profile/4999923720" },
+        ],
+      };
+
+      const categories = [
+        { key: "包装设计", desc: "Packaging Design" },
+        { key: "插画书法", desc: "Illustration & Calligraphy" },
+        { key: "海报", desc: "Poster" },
+        { key: "建模", desc: "3D Modeling" },
+        { key: "图形装饰", desc: "Graphic & Ornament" },
+        { key: "字体logo设计", desc: "Type & Logo" },
+        { key: "民间手工艺", desc: "Folk Craft" },
+      ];
+
+      const tagList = categories.map((c) => c.key);
+
+      const svgCover = (seed, tone = "#0f3d33") => {
+        const bg = "#f5f6f7";
+        const accent = tone;
+        const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${bg}"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="r" cx="30%" cy="25%" r="70%">
+      <stop offset="0" stop-color="${accent}" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="rgba(0,0,0,0.14)"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#r)"/>
+  <rect x="80" y="90" width="1440" height="820" rx="38" fill="#ffffff" stroke="rgba(20,20,20,0.12)" filter="url(#s)"/>
+  <rect x="130" y="370" width="360" height="10" rx="999" fill="${accent}" opacity="0.85"/>
+  <rect x="130" y="420" width="520" height="14" rx="999" fill="rgba(20,20,20,0.08)"/>
+  <rect x="130" y="450" width="440" height="14" rx="999" fill="rgba(20,20,20,0.06)"/>
+  <rect x="130" y="480" width="360" height="14" rx="999" fill="rgba(20,20,20,0.05)"/>
+  <circle cx="1420" cy="220" r="18" fill="${accent}" opacity="0.35"/>
+  <circle cx="1470" cy="220" r="18" fill="${accent}" opacity="0.22"/>
+  <circle cx="1520" cy="220" r="18" fill="${accent}" opacity="0.12"/>
+</svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      };
+
+      const works = [
+        {
+          id: "chabaixi",
+          title: "“茶百戏”斗茶包装",
+          category: "包装设计",
+          tags: ["茶百戏", "包装设计"],
+          cover: "assets/works/chabaixi/11ada2fbcb42e3c7fbecd5711b8cda8e.jpg",
+          desc: "以“茶戏共生”为理念，将非遗茶百戏意象注入包装，用克制的色彩与线条勾勒仙居山水，礼盒与周边物料形成系统视觉，让传统茶文化在当代包装中焕发雅致质感与文化温度。",
+          images: [
+            "assets/works/chabaixi/5a2974babc9c5c0628846dd30a507088.jpg",
+            "assets/works/chabaixi/b46a74d3fd4752ed0835eb085ee0f2c3.jpg",
+          ],
+        },
+        {
+          id: "yaowuyou",
+          title: "“药无忧”药盒设计",
+          category: "包装设计",
+          tags: ["药无忧", "包装设计"],
+          cover: "assets/works/yaowuyou/883885bf06c8ebfe5b42f163e01f714e_看图王.png",
+          desc: "以便捷服药为核心，采用活力橙与圆润弧边设计，六格分区搭配时间提醒功能，兼顾视觉亲和力与实用体验，在极简形态中传递关怀感，实现智能科技与生活场景的自然融合。",
+          images: [
+            "assets/works/yaowuyou/948df89a2044381429afed55a2fb82c5_看图王.png",
+            "assets/works/yaowuyou/95bdcc63d32dba27490b73daf174eb02_看图王.png",
+            "assets/works/yaowuyou/973868389b384e96dec2c2fcdefd3052_看图王.png",
+            "assets/works/yaowuyou/a015cfee333b0f29612cf2f6f9aabd17_看图王.png",
+            "assets/works/yaowuyou/bed572e0a09d98e28889ddf300f78c27_看图王.png",
+          ],
+        },
+        {
+          id: "illustration",
+          title: "插画作品",
+          category: "插画书法",
+          tags: ["插画"],
+          cover: "assets/works/illustration/28e3dbef1fbbe7141fc61f1eeef5f856.jpg",
+          desc: "本系列黑白插画以赛博朋克与神话意象为核心，将东方酆都、古埃及神话与美杜莎等符号解构重组，用硬朗线条与机械肌理碰撞，在传统神话与未来科技间构建荒诞又充满张力的视觉叙事。",
+          images: [
+            "assets/works/illustration/5402403ff280a855d616f759783e7c73.jpg",
+            "assets/works/illustration/de6b84b49537c725edb889f48a5371ff.jpg",
+          ],
+        },
+        {
+          id: "calligraphy",
+          title: "书法作品",
+          category: "插画书法",
+          tags: ["书法"],
+          cover: "assets/works/calligraphy/52a62fd0f5f15bd0ceb890c139d97cbf.jpg",
+          desc: "以“篆韵传诗”为核心，选取经典古诗为载体，用小篆笔法书写，线条圆转流畅，布局疏密有致，在墨色与纸本的碰撞中，传递东方书法的韵律之美与诗词的意境之韵。",
+          images: ["assets/works/calligraphy/fc582dbcfb2cdb85b256489c28b2a6a2.jpg"],
+        },
+        {
+          id: "duqiannian",
+          title: "“渡千年”海报",
+          category: "海报",
+          tags: ["渡千年"],
+          cover: "assets/works/duqiannian/渡千年-1_画板 1.jpg",
+          desc: "以等距视角与色彩叙事，分别呈现城市变迁、文明演进与农耕发展，用分层场景串联古今，在清新色调中传递时间流转的厚重感，实现文化叙事与视觉美感的平衡。",
+          images: ["assets/works/duqiannian/渡千年-2-01.jpg", "assets/works/duqiannian/渡千年-3-01.jpg"],
+        },
+        {
+          id: "zheyangyidai",
+          title: "“这样一袋”海报",
+          category: "海报",
+          tags: ["这样一袋"],
+          cover: "assets/works/zheyangyidai/二.jpg",
+          desc: "以“日常收纳”为切入点，将三福多元商品转化为可爱插画元素，通过撞色边框与趣味构图，展现“一袋装下生活美好”的场景感，贴合年轻群体审美，传递品牌的活力与温度。",
+          images: ["assets/works/zheyangyidai/一.jpg"],
+        },
+        {
+          id: "beer3d",
+          title: "啤酒建模",
+          category: "建模",
+          tags: ["啤酒"],
+          cover: "assets/works/beer3d/38a3146f8665785bafd8fbfddf6929ca.jpg",
+          desc: "以“东方酒韵”为核心，采用竖纹瓶身与浮雕“尚樽”字样，麦穗纹饰呼应紫米原料，酒标红金撞色搭配烫金工艺，用现代设计语言重构传统酒器意象，塑造兼具文化感与辨识度的包装。",
+          images: [
+            "assets/works/beer3d/528313e5b69ef6d1df4590446b2545f7.jpg",
+            "assets/works/beer3d/bd40437d3f4a3d1b97acc938d2b7fea5.jpg",
+            "assets/works/beer3d/c6840e2df83ab09f8c9358e305ee80ab.jpg",
+            "assets/works/beer3d/cf43bac690845498bf6bee5155ff8f59.jpg",
+            "assets/works/beer3d/f7fedec189de43c2e114a10932b4ed2d.jpg",
+          ],
+        },
+        {
+          id: "spirit3d",
+          title: "洋酒建模",
+          category: "建模",
+          tags: ["洋酒"],
+          cover: "assets/works/spirit3d/0917fa8ca39ba3c4bf2f38cb03277883.jpg",
+          desc: "以复古菱形切割瓶身与深邃蓝调玻璃，塑造HATTON金酒的英伦质感。简约白标搭配烫金字体，平衡品牌叙事与视觉层次，木塞瓶盖与瓶底浮雕强化手工温度，实现审美与商业识别的统一。",
+          images: [
+            "assets/works/spirit3d/695c65747589bbe617dd694a810b131b.jpg",
+            "assets/works/spirit3d/6cc6607d918818a17f1b557dc9f3d1e0.jpg",
+            "assets/works/spirit3d/a341203a95529995c3709de921dd00c8.jpg",
+            "assets/works/spirit3d/e1e4b55f7d1e4e04bdfc5dbeb092e2e1.jpg",
+            "assets/works/spirit3d/fe8b9a3576f1b8e74407cfa30dd64368.jpg",
+          ],
+        },
+        {
+          id: "cup3d",
+          title: "水杯建模",
+          category: "建模",
+          tags: ["水杯"],
+          cover: "assets/works/cup3d/14150d0f2828851e356b6aa4527833d4.jpg",
+          desc: "以极简黑调与金属饰边塑造高级质感，杯身凹槽优化握持体验，翻盖与吸管结构兼顾防尘与饮用便捷，整体线条利落，在功能实用性与视觉简约感间实现平衡。",
+          images: [
+            "assets/works/cup3d/bc3eb8782518e064153da0f30b179574.jpg",
+            "assets/works/cup3d/d2aa48d141b63209e25f52edfd0a0c27.jpg",
+            "assets/works/cup3d/dae902c0b93aea2db898218ce1e75034.jpg",
+          ],
+        },
+        {
+          id: "graphic",
+          title: "图形创意",
+          category: "图形装饰",
+          tags: ["图形创意"],
+          cover: "assets/works/graphic/00f3ec58d5fcea35d073782bcf496bb8.jpg",
+          desc: "以异质同构、材质探索为核心，通过共生图形、矛盾空间与多元材质实验，将日常物象重组为荒诞又充满张力的视觉符号，在黑白与综合材料中探索形式美感与创意表达的边界。",
+          images: [
+            "assets/works/graphic/5be8431f1b23a215e1f504e73efba186.jpg",
+            "assets/works/graphic/716cccbd4577f2a27f8f10148a23e8d4.jpg",
+            "assets/works/graphic/845606ce5832ef65b3fb7073a9081129.jpg",
+            "assets/works/graphic/8a976848329dfb3d3a8456090b3ab452.jpg",
+          ],
+        },
+        {
+          id: "ornament",
+          title: "装饰图案",
+          category: "图形装饰",
+          tags: ["装饰图案"],
+          cover: "assets/works/ornament/1454e01e7a0181d7f0967fe99b9aa16c.jpg",
+          desc: "以“自然形态的装饰转译”为核心，从菊花提取视觉元素，通过写实、抽象、几何等多元手法解构重组，在自然之美与装饰秩序间探索平衡，传递基础设计的形式美感与创意表达。",
+          images: [
+            "assets/works/ornament/256cf2ce4ac34a84b7a5680491a7ae97.jpg",
+            "assets/works/ornament/a7993f49548c64bb1db107844d19c9cc.jpg",
+            "assets/works/ornament/c58c59759470e677fc9a9b59e113a604.jpg",
+          ],
+        },
+        {
+          id: "logo",
+          title: "logo设计",
+          category: "字体logo设计",
+          tags: ["logo"],
+          cover: "assets/works/logo/04c167657cceec677b9eb949a17cf68f.jpg",
+          desc: "以汉字解构、字母图形化为核心，融合餐饮、生活等多元场景。通过线条提炼与正负形创意，在保留识别性的同时注入文化意涵，兼顾视觉美感与商业落地性。",
+          images: [
+            "assets/works/logo/1b51c80e1091b22ee92eb64b16d1a9f5.jpg",
+            "assets/works/logo/55bb916ac8e22160d07667cba75211b1.jpg",
+            "assets/works/logo/773b8d6de945f4b06410af86f82a01d4.jpg",
+            "assets/works/logo/a986f1f88b4ff45cb48c4007a2dd8f88.jpg",
+            "assets/works/logo/c4e339694f58a0a1a278f8f2e5810bdf.jpg",
+          ],
+        },
+        {
+          id: "type",
+          title: "字体设计",
+          category: "字体logo设计",
+          tags: ["字体设计"],
+          cover: "assets/works/type/1f00f7551ca2adaba667c87e36a5becc.jpg",
+          desc: "以汉字解构与风格化表达为核心，涵盖方正黑体、创意书法、图形化字体等多元形式，通过线条、材质与意象融合，在传统与现代间探索汉字的视觉张力与文化意涵。",
+          images: [
+            "assets/works/type/45bac2745df63cb62d0694f698a01fbb.jpg",
+            "assets/works/type/4f17479ad097cbc4f5cc9051c2195d0d.jpg",
+            "assets/works/type/769a162731222e7e2d06e0ff9cc92886.jpg",
+            "assets/works/type/7a51dec6c57aa99c81bec45ed02b873e.jpg",
+            "assets/works/type/8e76bd3d87add176735db79caa45519e.jpg",
+          ],
+        },
+        {
+          id: "paper-quilling",
+          title: "衍纸",
+          category: "民间手工艺",
+          tags: ["衍纸"],
+          cover: "assets/works/paper-quilling/0ce6b1593630f54a3e264830168bd945.jpg",
+          desc: "以传统工艺与东方意象为核心，将卷纸技艺与中国结、流苏等元素融合，塑造花饰、孔雀、树形等符号，用细腻层次与雅致色彩传递非遗美学，实现手工温度与当代审美的平衡。",
+          images: [
+            "assets/works/paper-quilling/426810098df13686b0248cdd68d50177.jpg",
+            "assets/works/paper-quilling/64522742c87fc3b9b6e0933a383559a0.jpg",
+            "assets/works/paper-quilling/809f21b0043febe6517409cad454d3c8.jpg",
+            "assets/works/paper-quilling/9e8f1a4ef0813b9c5de5d50b7376c62c.jpg",
+            "assets/works/paper-quilling/a4154a62505e5fa00b0770ea68f0bb1b.jpg",
+          ],
+        },
+      ];
+
+      const els = {
+        brandName: document.getElementById("brandName"),
+        heroTitle: document.getElementById("heroTitle"),
+        heroSubtitle: document.getElementById("heroSubtitle"),
+        heroSlogan: document.getElementById("heroSlogan"),
+        heroImage: document.getElementById("heroImage"),
+        aboutMajor: document.getElementById("aboutMajor"),
+        aboutSchool: document.getElementById("aboutSchool"),
+        tagBar: document.getElementById("tagBar"),
+        workGroups: document.getElementById("workGroups"),
+        contactList: document.getElementById("contactList"),
+        footerName: document.getElementById("footerName"),
+        footerMajor: document.getElementById("footerMajor"),
+        copyrightYear: document.getElementById("copyrightYear"),
+      };
+
+      const setText = (el, text) => {
+        if (!el) return;
+        el.textContent = text;
+      };
+
+      const setAttr = (el, name, value) => {
+        if (!el) return;
+        el.setAttribute(name, value);
+      };
+
+      const normalize = (v) => (v || "").trim();
+
+      const qs = new URLSearchParams(location.search);
+      let activeTag = normalize(qs.get("tag")) || tagList[0];
+      if (!tagList.includes(activeTag)) activeTag = tagList[0];
+
+      const initCopy = () => {
+        document.title = `${config.name}｜${config.title}`;
+        setText(els.brandName, config.name);
+        setText(els.heroTitle, config.name);
+        setText(els.heroSubtitle, config.title);
+        setText(els.heroSlogan, config.slogan);
+        setText(els.aboutMajor, config.title);
+        setText(els.aboutSchool, config.schoolOrStudio);
+        setText(
+          document.getElementById("aboutText"),
+          "以视觉为媒介，探索设计与生活的联结。专注品牌、版式及插画创作，注重色彩与构图表达，在每一份作品中打磨创意，呈现兼具美感与态度的设计。"
+        );
+        setText(els.footerName, config.name);
+        setText(els.footerMajor, config.title);
+        setText(els.copyrightYear, new Date().getFullYear().toString());
+
+        const heroWork = works[0];
+        setAttr(els.heroImage, "src", heroWork.cover);
+
+        els.contactList.innerHTML = "";
+        for (const c of config.contacts) {
+          const a = document.createElement("a");
+          a.className = "contact-item";
+          a.href = c.href || "#";
+          a.target = c.href && c.href.startsWith("http") ? "_blank" : "_self";
+          a.rel = a.target === "_blank" ? "noreferrer" : "";
+
+          const left = document.createElement("span");
+          left.textContent = c.label;
+
+          const right = document.createElement("span");
+          right.style.color = "rgba(20,20,20,0.62)";
+          right.textContent = c.value;
+
+          a.append(left, right);
+          els.contactList.appendChild(a);
+        }
+      };
+
+      const renderTags = () => {
+        els.tagBar.innerHTML = "";
+        for (const t of tagList) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tag" + (t === activeTag ? " active" : "");
+          b.textContent = t;
+          b.addEventListener("click", () => {
+            activeTag = t;
+            const next = new URLSearchParams(location.search);
+            next.set("tag", activeTag);
+            history.replaceState({}, "", `${location.pathname}${next.toString() ? "?" + next.toString() : ""}${location.hash}`);
+            renderTags();
+            renderWorks();
+          });
+          els.tagBar.appendChild(b);
+        }
+      };
+
+      const byCategory = () => {
+        const map = new Map(categories.map((c) => [c.key, []]));
+        for (const w of works) {
+          if (!map.has(w.category)) map.set(w.category, []);
+          map.get(w.category).push(w);
+        }
+        return map;
+      };
+
+      const isMatchTag = (work) => {
+        return work.category === activeTag;
+      };
+
+      const renderWorks = () => {
+        const grouped = byCategory();
+        els.workGroups.innerHTML = "";
+
+        const current = categories.find((c) => c.key === activeTag) || categories[0];
+        const items = (grouped.get(current.key) || []).filter(isMatchTag);
+
+        const wrap = document.createElement("section");
+        wrap.className = "work-group";
+        wrap.id = `cat-${current.key}`;
+
+        const head = document.createElement("div");
+        head.className = "group-title";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = current.key;
+
+        const p = document.createElement("p");
+        p.textContent = `${current.desc} · ${items.length}项`;
+
+        head.append(h3, p);
+
+        const grid = document.createElement("div");
+        grid.className = "masonry";
+
+        for (const w of items) {
+          const a = document.createElement("a");
+          a.className = "card";
+          a.href = `work.html?id=${encodeURIComponent(w.id)}`;
+          a.dataset.workId = w.id;
+          a.setAttribute("aria-label", `查看作品：${w.title}`);
+
+          a.addEventListener("click", (e) => {
+            if (e.defaultPrevented) return;
+            if (e.button !== 0) return;
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            openWorkModal(w.id);
+          });
+
+          const media = document.createElement("div");
+          media.className = "card-media";
+          const img = document.createElement("img");
+          img.alt = w.title;
+          img.src = w.cover;
+          img.loading = "lazy";
+          media.appendChild(img);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const title = document.createElement("p");
+          title.className = "card-title";
+
+          const t = document.createElement("span");
+          t.textContent = w.title;
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = w.category;
+          title.append(t, badge);
+
+          body.append(title);
+          a.append(media, body);
+          grid.appendChild(a);
+        }
+
+        wrap.append(head, grid);
+        els.workGroups.appendChild(wrap);
+      };
+
+      const initNav = () => {
+        const dropdown = document.getElementById("catDropdown");
+        const toggle = document.getElementById("catToggle");
+        const close = () => {
+          dropdown.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        };
+        const open = () => {
+          dropdown.classList.add("open");
+          toggle.setAttribute("aria-expanded", "true");
+        };
+        toggle.addEventListener("click", () => {
+          if (dropdown.classList.contains("open")) close();
+          else open();
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target)) close();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+
+        dropdown.querySelectorAll("[data-cat]").forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            close();
+            const cat = a.getAttribute("data-cat");
+            activeTag = tagList.includes(cat) ? cat : tagList[0];
+            const next = new URLSearchParams(location.search);
+            next.set("tag", activeTag);
+            history.replaceState({}, "", `${location.pathname}${next.toString() ? "?" + next.toString() : ""}${location.hash}`);
+            renderTags();
+            renderWorks();
+            const el = document.getElementById(`cat-${cat}`);
+            const top = (el ? el.getBoundingClientRect().top + window.scrollY : document.getElementById("works").offsetTop) - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) + 12);
+            window.scrollTo({ top, behavior: "smooth" });
+          });
+        });
+
+        const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+        const setActive = () => {
+          const y = window.scrollY + 90;
+          const sections = navLinks.map((l) => document.getElementById(l.getAttribute("href").slice(1))).filter(Boolean);
+          let idx = 0;
+          for (let i = 0; i < sections.length; i++) {
+            if (sections[i].offsetTop <= y) idx = i;
+          }
+          navLinks.forEach((l) => l.classList.remove("active"));
+          if (navLinks[idx]) navLinks[idx].classList.add("active");
+        };
+        window.addEventListener("scroll", setActive, { passive: true });
+        setActive();
+
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const href = a.getAttribute("href");
+            if (!href || href.length < 2) return;
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+            e.preventDefault();
+            const top = target.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) + 12);
+            window.scrollTo({ top, behavior: "smooth" });
+            history.replaceState({}, "", `${location.pathname}${location.search}${href}`);
+          });
+        });
+      };
+
+      const modalEls = {
+        root: document.getElementById("workModal"),
+        backdrop: document.getElementById("modalBackdrop"),
+        close: document.getElementById("modalClose"),
+        title: document.getElementById("modalTitle"),
+        desc: document.getElementById("modalDesc"),
+        meta: document.getElementById("modalMeta"),
+        openPage: document.getElementById("modalOpenPage"),
+        track: document.getElementById("modalTrack"),
+        dots: document.getElementById("modalDots"),
+      };
+
+      const viewerEls = {
+        root: document.getElementById("imageViewer"),
+        backdrop: document.getElementById("viewerBackdrop"),
+        close: document.getElementById("viewerClose"),
+        img: document.getElementById("viewerImg"),
+      };
+
+      let modalState = { workId: null, images: [], index: 0 };
+      let lastActiveEl = null;
+      let drag = { active: false, startX: 0, dx: 0 };
+      let wheel = { lastAt: 0 };
+
+      const uniq = (arr) => Array.from(new Set(arr.filter(Boolean)));
+
+      const getWorkImages = (work) => {
+        return uniq([work.cover, ...(work.images || [])]);
+      };
+
+      const setModalSlide = (idx) => {
+        const count = modalState.images.length;
+        if (count === 0) return;
+        const next = ((idx % count) + count) % count;
+        modalState.index = next;
+        modalEls.track.style.transform = `translateX(${-next * 100}%)`;
+        Array.from(modalEls.dots.children).forEach((d, i) => d.classList.toggle("active", i === next));
+      };
+
+      let viewerState = { images: [], index: 0, alt: "" };
+      let viewerLastActiveEl = null;
+      let viewerDrag = { active: false, startX: 0, dx: 0 };
+      let viewerWheel = { lastAt: 0 };
+
+      const setViewerImage = (idx) => {
+        const count = viewerState.images.length;
+        if (count === 0) return;
+        const next = ((idx % count) + count) % count;
+        viewerState.index = next;
+        viewerEls.img.src = viewerState.images[next];
+        viewerEls.img.alt = viewerState.alt || "图片预览";
+      };
+
+      const openViewerAt = (index, alt) => {
+        const list = (modalState.images || []).slice();
+        if (list.length === 0) return;
+        viewerLastActiveEl = document.activeElement;
+        viewerState = { images: list, index: Math.max(0, index | 0), alt: alt || "图片预览" };
+        viewerEls.root.hidden = false;
+        viewerEls.root.setAttribute("aria-hidden", "false");
+        setViewerImage(viewerState.index);
+        viewerEls.close.focus();
+      };
+
+      const closeViewer = () => {
+        if (viewerEls.root.hidden) return;
+        viewerEls.root.hidden = true;
+        viewerEls.root.setAttribute("aria-hidden", "true");
+        viewerEls.img.removeAttribute("src");
+        viewerState = { images: [], index: 0, alt: "" };
+        if (viewerLastActiveEl && typeof viewerLastActiveEl.focus === "function") viewerLastActiveEl.focus();
+      };
+
+      const renderModalCarousel = () => {
+        modalEls.track.innerHTML = "";
+        modalEls.dots.innerHTML = "";
+
+        for (let i = 0; i < modalState.images.length; i++) {
+          const src = modalState.images[i];
+          const slide = document.createElement("div");
+          slide.className = "carousel-slide";
+          const img = document.createElement("img");
+          img.alt = modalEls.title.textContent || "作品图片";
+          img.src = src;
+          img.loading = i === 0 ? "eager" : "lazy";
+          img.style.cursor = "zoom-in";
+          img.addEventListener("click", () => openViewerAt(i, img.alt));
+          img.addEventListener("dragstart", (e) => e.preventDefault());
+          slide.appendChild(img);
+          modalEls.track.appendChild(slide);
+
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot" + (i === modalState.index ? " active" : "");
+          dot.setAttribute("aria-label", `第${i + 1}张`);
+          dot.addEventListener("click", () => setModalSlide(i));
+          modalEls.dots.appendChild(dot);
+        }
+
+        setModalSlide(modalState.index);
+      };
+
+      const openWorkModal = (id) => {
+        const work = works.find((w) => w.id === id);
+        if (!work) return;
+
+        lastActiveEl = document.activeElement;
+        modalState = { workId: id, images: getWorkImages(work), index: 0 };
+
+        modalEls.meta.innerHTML = "";
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = work.category;
+        modalEls.meta.appendChild(badge);
+        for (const t of (work.tags || []).slice(0, 6)) {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = t;
+          modalEls.meta.appendChild(chip);
+        }
+
+        modalEls.title.textContent = work.title;
+        modalEls.desc.textContent = work.desc || "";
+        modalEls.openPage.href = `work.html?id=${encodeURIComponent(work.id)}`;
+
+        renderModalCarousel();
+
+        modalEls.root.hidden = false;
+        modalEls.root.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        modalEls.close.focus();
+      };
+
+      const closeWorkModal = () => {
+        if (modalEls.root.hidden) return;
+        modalEls.root.hidden = true;
+        modalEls.root.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        modalState = { workId: null, images: [], index: 0 };
+        if (lastActiveEl && typeof lastActiveEl.focus === "function") lastActiveEl.focus();
+      };
+
+      modalEls.backdrop.addEventListener("click", closeWorkModal);
+      modalEls.close.addEventListener("click", closeWorkModal);
+
+      viewerEls.backdrop.addEventListener("click", closeViewer);
+      viewerEls.close.addEventListener("click", closeViewer);
+
+      const onViewerWheel = (e) => {
+        if (viewerEls.root.hidden) return;
+        if (viewerState.images.length <= 1) return;
+        const now = Date.now();
+        if (now - viewerWheel.lastAt < 220) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 10) return;
+        viewerWheel.lastAt = now;
+        e.preventDefault();
+        e.stopPropagation();
+        if (delta > 0) setViewerImage(viewerState.index + 1);
+        else setViewerImage(viewerState.index - 1);
+      };
+
+      const onViewerPointerDown = (e) => {
+        if (viewerEls.root.hidden) return;
+        if (viewerState.images.length <= 1) return;
+        viewerDrag.active = true;
+        viewerDrag.startX = e.clientX;
+        viewerDrag.dx = 0;
+      };
+
+      const onViewerPointerMove = (e) => {
+        if (!viewerDrag.active) return;
+        viewerDrag.dx = e.clientX - viewerDrag.startX;
+      };
+
+      const onViewerPointerUp = () => {
+        if (!viewerDrag.active) return;
+        viewerDrag.active = false;
+        const threshold = 60;
+        if (viewerDrag.dx > threshold) setViewerImage(viewerState.index - 1);
+        else if (viewerDrag.dx < -threshold) setViewerImage(viewerState.index + 1);
+      };
+
+      viewerEls.root.addEventListener("wheel", onViewerWheel, { passive: false });
+      viewerEls.img.addEventListener("pointerdown", onViewerPointerDown);
+      viewerEls.img.addEventListener("pointermove", onViewerPointerMove);
+      viewerEls.img.addEventListener("pointerup", onViewerPointerUp);
+      viewerEls.img.addEventListener("pointercancel", onViewerPointerUp);
+
+      document.addEventListener("keydown", (e) => {
+        if (!viewerEls.root.hidden) {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeViewer();
+            return;
+          }
+          const prevKeys = new Set(["ArrowLeft", "PageUp", "a", "A", "j", "J", "w", "W"]);
+          const nextKeys = new Set(["ArrowRight", "PageDown", "d", "D", "k", "K", "s", "S"]);
+          const firstKeys = new Set(["Home"]);
+          const lastKeys = new Set(["End"]);
+          if (prevKeys.has(e.key)) {
+            e.preventDefault();
+            setViewerImage(viewerState.index - 1);
+            return;
+          }
+          if (nextKeys.has(e.key)) {
+            e.preventDefault();
+            setViewerImage(viewerState.index + 1);
+            return;
+          }
+          if (e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            if (e.shiftKey) setViewerImage(viewerState.index - 1);
+            else setViewerImage(viewerState.index + 1);
+            return;
+          }
+          if (firstKeys.has(e.key)) {
+            e.preventDefault();
+            setViewerImage(0);
+            return;
+          }
+          if (lastKeys.has(e.key)) {
+            e.preventDefault();
+            setViewerImage(viewerState.images.length - 1);
+            return;
+          }
+        }
+        if (modalEls.root.hidden) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
+        if (e.key === "Escape") closeWorkModal();
+
+        const prevKeys = new Set(["ArrowLeft", "PageUp", "a", "A", "j", "J", "w", "W"]);
+        const nextKeys = new Set(["ArrowRight", "PageDown", "d", "D", "k", "K", "s", "S"]);
+        const firstKeys = new Set(["Home"]);
+        const lastKeys = new Set(["End"]);
+
+        if (prevKeys.has(e.key)) {
+          e.preventDefault();
+          setModalSlide(modalState.index - 1);
+          return;
+        }
+        if (nextKeys.has(e.key)) {
+          e.preventDefault();
+          setModalSlide(modalState.index + 1);
+          return;
+        }
+        if (e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          if (e.shiftKey) setModalSlide(modalState.index - 1);
+          else setModalSlide(modalState.index + 1);
+          return;
+        }
+        if (firstKeys.has(e.key)) {
+          e.preventDefault();
+          setModalSlide(0);
+          return;
+        }
+        if (lastKeys.has(e.key)) {
+          e.preventDefault();
+          setModalSlide(modalState.images.length - 1);
+        }
+      });
+
+      const onWheel = (e) => {
+        if (modalEls.root.hidden) return;
+        if (modalState.images.length <= 1) return;
+        const now = Date.now();
+        if (now - wheel.lastAt < 240) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 12) return;
+        wheel.lastAt = now;
+        e.preventDefault();
+        if (delta > 0) setModalSlide(modalState.index + 1);
+        else setModalSlide(modalState.index - 1);
+      };
+
+      const onPointerDown = (e) => {
+        if (modalState.images.length <= 1) return;
+        drag.active = true;
+        drag.startX = e.clientX;
+        drag.dx = 0;
+        modalEls.track.style.transition = "none";
+      };
+
+      const onPointerMove = (e) => {
+        if (!drag.active) return;
+        drag.dx = e.clientX - drag.startX;
+        modalEls.track.style.transform = `translateX(${-(modalState.index * 100)}%) translateX(${drag.dx}px)`;
+      };
+
+      const onPointerUp = () => {
+        if (!drag.active) return;
+        drag.active = false;
+        modalEls.track.style.transition = "";
+        const threshold = 60;
+        if (drag.dx > threshold) setModalSlide(modalState.index - 1);
+        else if (drag.dx < -threshold) setModalSlide(modalState.index + 1);
+        else setModalSlide(modalState.index);
+      };
+
+      document.getElementById("modalCarousel").addEventListener("pointerdown", onPointerDown);
+      document.getElementById("modalCarousel").addEventListener("pointermove", onPointerMove);
+      document.getElementById("modalCarousel").addEventListener("pointerup", onPointerUp);
+      document.getElementById("modalCarousel").addEventListener("pointercancel", onPointerUp);
+      document.getElementById("modalCarousel").addEventListener("wheel", onWheel, { passive: false });
+
+      initCopy();
+      renderTags();
+      renderWorks();
+      initNav();
+    </script>
+  </body>
+</html>
